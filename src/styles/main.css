@@ -111,6 +111,8 @@ img, svg { max-width: 100%; }
   padding: 0.1rem 0.6rem; border-radius: 999px; font-size: var(--fs-xs);
 }
 .topbar__profile { margin-left: auto; }
+/* Platz für die gemeinsame peppigminze-Leiste (src/pm-kit.js): Hub-Link + Anleitung */
+.topbar__pm { display: flex; align-items: center; margin-right: -0.4rem; }
 .profile-chip {
   display: inline-flex; gap: 0.6rem; align-items: center; text-decoration: none;
   padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);

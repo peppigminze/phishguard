@@ -11,6 +11,7 @@ import { renderTrain } from './ui/views/train.js';
 import { renderLexicon } from './ui/views/lexicon.js';
 import { renderStats } from './ui/views/stats.js';
 import { renderAdmin } from './ui/views/admin.js';
+import { mountBar } from './ui/pmbar.js';
 
 const NAV = [
   { path: '/', key: 'dashboard', icon: '◎' },
@@ -30,6 +31,7 @@ function renderShell() {
       </a>
       <span class="sim-pill" title="${t('app.simulationNotice')}">${t('app.simulationShort')}</span>
       <div class="topbar__profile" aria-live="polite"></div>
+      <div class="topbar__pm"></div>
     </header>
     <nav class="rail" aria-label="${t('nav.label')}">
       <ul>${NAV.map((n) => html`<li><a href="#${n.path}" data-path="${n.path}"><span class="rail__icon" aria-hidden="true">${n.icon}</span><span>${t(`nav.${n.key}`)}</span></a></li>`)}</ul>
@@ -60,6 +62,7 @@ function markNav(path) {
 async function boot() {
   setLocale('de');
   renderShell();
+  mountBar($('.topbar__pm')); // gemeinsame peppigminze-Leiste (Hub-Link, Anleitung)
   const main = $('#main');
   mount(main, html`<p class="loading">${t('app.loading')}</p>`);
 
